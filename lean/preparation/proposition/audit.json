@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first included value is k = 5. The table entry 60 at k = 4 belongs to the excluded boundary.",
+      "clause": "parameter-range",
+      "conclusion": "For each admitted k the two endpoint obligations establish the proposed exact value associated with h = 1.",
+      "definitions": "The parameter k counts additive summands. U_4 fixes the number of reciprocal summands at four.",
+      "dependencies": "The arithmetic restriction in the Lean binder uses the ordinary natural order and introduces no coloring assumption.",
+      "hypotheses": "Specializing the paper’s k > ℓ ≥ 3 to ℓ = 4 gives k > 4, equivalently 5 ≤ k for integer k.",
+      "nonvacuity": "The instance k = 5 exists in the stated range, and Table 1 gives its endpoint 80.",
+      "quantifiers": "The outer quantifier ranges over every integer k at least five. The lower bound identifies this integer domain with the corresponding naturals.",
+      "scope_and_credit": "Problem 5.2 supplies the parameter family. The uniform choice h = 1 at ℓ = 4 is the claim settled by the fixed TrureTuring declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Exactly k or four list positions enter the corresponding sum. Each branch has a single additional position for the output.",
+      "clause": "equations",
+      "conclusion": "The left branch gives a red L_k solution. The right branch gives a blue U_4 solution, with variable renaming relative to the paper.",
+      "definitions": "The additive equation is equality of the natural list sum and the output. The reciprocal equation sums four exact rational reciprocals and equals the output reciprocal.",
+      "dependencies": "Mathlib supplies natural list sums and rational division through natural casts. Positive denominator values make the rational equations exact.",
+      "hypotheses": "Each input and output is positive and at most n by inColour. Each branch imposes its own common color.",
+      "nonvacuity": "Repeated inputs give genuine equation instances. Four occurrences of 4 have reciprocal sum 1, corresponding to output 1.",
+      "quantifiers": "Each alternative has its own existential list of input values and one existential output under the universal coloring.",
+      "scope_and_credit": "Section 1 defines both equations. In the frozen target the reciprocal arity is specialized to four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The range includes 1 and n when n is positive. At n = 0 there can be no output satisfying the range condition.",
+      "clause": "positive-interval-and-repetitions",
+      "conclusion": "Any accepted witness consists exclusively of values available in the finite coloring, while the sums retain their required arities.",
+      "definitions": "A natural value satisfies 0 < x and x ≤ n exactly when it belongs to the paper’s closed positive interval.",
+      "dependencies": "The domain correspondence uses the two inequalities in inColour and the list membership guards in both disjuncts.",
+      "hypotheses": "Input lists carry one entry per summand, with the same value permitted at multiple entries or at the output.",
+      "nonvacuity": "At any positive endpoint the interval contains 1, and a list can contain that value repeatedly while respecting the range.",
+      "quantifiers": "In each branch the membership condition applies to every list entry and separately to the output.",
+      "scope_and_credit": "Section 1 explicitly permits repetitions and defines the positive interval. The bounds apply to both colors and both equations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In a one-color assignment the opposite-color branch cannot supply a witness. The definition still tests both prescribed alternatives.",
+      "clause": "colored-forcing-property",
+      "conclusion": "A natural coloring forces the same solution alternatives as its restriction since every witnessed value satisfies the interval guards.",
+      "definitions": "Boolean true encodes red and false encodes blue on every input and the output. The connective is inclusive disjunction.",
+      "dependencies": "Extension and restriction make the finite and total-coloring presentations equivalent because values outside the interval cannot affect either branch.",
+      "hypotheses": "Every finite interval coloring extends to a Boolean coloring of the naturals by choosing arbitrary colors outside the interval.",
+      "nonvacuity": "Constant true and constant false give permitted assignments, so the universal coloring condition ranges over actual functions.",
+      "quantifiers": "For every coloring, an existential witness may be chosen in either branch and can depend on that coloring.",
+      "scope_and_credit": "The red L_k or blue U_4 ordering is the specialization of the asymmetric off-diagonal definition in Section 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first endpoint at the admitted boundary is 16 times 5, namely 80, matching the source table.",
+      "clause": "attainment",
+      "conclusion": "The first conjunct asserts that the proposed endpoint works, and its conjunction with the minimality clause makes the value exact.",
+      "definitions": "Forcing at 16k is membership of this endpoint in the set whose positive minimum defines the Rado number.",
+      "dependencies": "The statement specializes forces to the natural product 16 * k. The position of that conjunct preserves the direction of the bound.",
+      "hypotheses": "The parameter bound ensures 16k is positive. The same additive and reciprocal forcing predicates are used throughout.",
+      "nonvacuity": "A witnessed forcing bound at 16k makes the set of positive forcing endpoints nonempty for each admitted k.",
+      "quantifiers": "The first conjunct holds for every k satisfying 5 ≤ k and then tests every coloring at the endpoint 16k.",
+      "scope_and_credit": "Table 1 gives the boundary value and Theorem 3.3 gives the eventual formula. The pinned exactEndpointFour provides the uniform forcing conjunct.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 0 every coloring fails both witness tests because a positive output at most zero is impossible.",
+      "clause": "minimality",
+      "conclusion": "Each smaller positive endpoint fails to force, so the forcing endpoint asserted by the first conjunct is the least positive one.",
+      "definitions": "Avoiding both equations means the absence of a red additive witness and the absence of a blue reciprocal witness in that coloring.",
+      "dependencies": "The interpretation uses classical quantifier negation and restriction of total colorings. Failure at zero follows from the same interval guards.",
+      "hypotheses": "The relevant paper endpoints are positive. The Lean comparison n < 16 * k also includes the empty interval at n = 0.",
+      "nonvacuity": "For each k ≥ 5 the positive endpoint 1 is strictly below 16k, so the lower-endpoint clause has a nonempty positive range.",
+      "quantifiers": "The second conjunct ranges over every smaller natural n. Classically, failure of the universal coloring condition gives an avoiding coloring at each such n.",
+      "scope_and_credit": "Minimality comes from the definition in Section 1. The second conjunct of the fixed declaration proves it across the selected parameter family.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "562f0e0b3b7159251c3b91004efabf15abc348649d6a22b426dab58790ac3c03",
+  "repository": "lean4human/L4H-20261210-031915-F4D0-GaiserZavhorodkoRadoLkU4KGeFive",
+  "reviewer_operation": "site-review-1nqdXgAx8wISfIo710dIRoAZsRxxKNq9J6lsPNgXqZA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript fixes the exact family with four reciprocal inputs from Open Problem 5.2. Its arity, both equations, the inclusive positive interval, permission to repeat values, and the order of universal coloring and existential solution are reflected in the Lean target. The two endpoint conjuncts together give the exact positive minimum. The additional zero case holds directly. Table 1, Theorem 3.3 and the pinned TrureTuring declaration support the respective boundary, eventual and uniform scopes credited in the publication.",
+  "source_digest": "b7a574b0900f63839a2dc40c86a28863ef04d77a0d8ebd528572bbbacf7bcc0c",
+  "target_id": "proposition"
+}

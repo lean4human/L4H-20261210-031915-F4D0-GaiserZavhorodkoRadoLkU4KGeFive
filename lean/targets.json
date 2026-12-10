@@ -24,6 +24,30 @@
           "value": "开放问题 5.2 在 \\(\\ell=4\\) 时允许 \\(4k,8k,12k,16k\\) 四个值。本题确定了每个 \\(k\\ge 5\\) 的最小强制端点，统一达到允许的最大值 \\(16k\\)，对应 \\(h=1\\)。"
         }
       },
+      "review": {
+        "boundary_cases": "The target begins at k = 5, where Table 1 gives 80. The k = 4 table value 60 is outside the range. Failure of forcing at the extra Lean endpoint zero is immediate from the positive-output guard.",
+        "correspondence": {
+          "conclusion": "The proposition asserts forcing at 16k and failure at every smaller natural endpoint. This identifies 16k as the least positive integer satisfying the paper’s defining property.",
+          "correspondence": "Each ordered tuple of inputs is represented by a list of the indicated length. Exact natural and rational list sums give the same equations. The interval guards on every input and output support restriction and arbitrary extension of colorings.",
+          "definitions": "Section 1 uses the additive equation with k inputs and the reciprocal equation specialized to four inputs. Their variables lie in the positive interval, can repeat, and each solution is monochromatic in its designated color.",
+          "hypotheses": "The only arity hypothesis is 5 ≤ k, equivalent to k > 4 over the integers. The reciprocal arity remains four. Both colors are available at every interval value.",
+          "reviewer": "site-review-1nqdXgAx8wISfIo710dIRoAZsRxxKNq9J6lsPNgXqZA",
+          "scope": "With ℓ = 4 the allowed values are 4k, 8k, 12k and 16k. This entry selects 16k uniformly, with h = 1. The k = 5 table value and the eventual range in Theorem 3.3 are prior results of the paper authors.",
+          "source_statement": "Open Problem 5.2 asks whether, for every integer pair k > ℓ ≥ 3, there exists h ∈ [1,ℓ] with f(L_k,U_ℓ) = kℓ(ℓ − h + 1). This target is the exact ℓ = 4 branch with the choice h = 1 for all k ≥ 5."
+        },
+        "dependencies": "The target depends on Mathlib for natural arithmetic, lists and rational arithmetic. The proof candidate cites the public theorem exactEndpointFour and its exposed HasRed and InColour definitions at the fixed TrureTuring revision.",
+        "domains": "The arities and endpoints are natural numbers, and solution values are positive integers at most the endpoint. The reciprocal terms are evaluated in ℚ, and Boolean values encode the two colors.",
+        "evidence": {
+          "audit_sha256": "813ee2533c2f63f732904306dcc0278c22d12d402ea2ed9e5e0854afd92e2d88",
+          "owner_pull_request": 1,
+          "proposal_sha256": "562f0e0b3b7159251c3b91004efabf15abc348649d6a22b426dab58790ac3c03"
+        },
+        "nonvacuity": "There are permitted k and there are Boolean colorings at every endpoint. The upper conjunct provides a positive forcing endpoint at each k, and the lower conjunct identifies its minimality.",
+        "preparer": "site-publication-fbe8902f21eecbf7765f1b45ca715b319fef6fec",
+        "reviewer": "site-review-1nqdXgAx8wISfIo710dIRoAZsRxxKNq9J6lsPNgXqZA",
+        "source_sha256": "b7a574b0900f63839a2dc40c86a28863ef04d77a0d8ebd528572bbbacf7bcc0c",
+        "target_digest": "27adeab9344dedb95ddbf4f36445fbb11e31cc0336590e9d783b3631b1228bf5"
+      },
       "source": {
         "authors": [
           "Collier Gaiser",
@@ -35,7 +59,7 @@
         "revision": "fbe8902f21eecbf7765f1b45ca715b319fef6fec",
         "sha256": "b7a574b0900f63839a2dc40c86a28863ef04d77a0d8ebd528572bbbacf7bcc0c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "27adeab9344dedb95ddbf4f36445fbb11e31cc0336590e9d783b3631b1228bf5"
     }
   }

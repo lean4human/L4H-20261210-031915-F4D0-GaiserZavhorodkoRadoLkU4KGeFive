@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For an integer \\(k\\ge 5\\), let \\(L_k\\) and \\(U_4\\) be the equations",
+      "id": "parameter-range",
+      "lean_fragment": "∀ k : ℕ, 5 ≤ k →\n    forces k (16 * k) ∧ ∀ n < 16 * k, ¬ forces k n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\[\n\\sum_{i=1}^{k} x_i = y,\n\\qquad\n\\sum_{j=1}^{4}\\frac{1}{u_j} = \\frac{1}{v},\n\\]",
+      "id": "equations",
+      "lean_fragment": "(∃ (u : List ℕ) (v : ℕ), u.length = k ∧ u.sum = v ∧\n        (∀ x ∈ u, inColour n colour true x) ∧ inColour n colour true v) ∨\n      (∃ (u : List ℕ) (v : ℕ), u.length = 4 ∧\n        (u.map fun x : ℕ => (1 : ℚ) / x).sum = (1 : ℚ) / v ∧\n        (∀ x ∈ u, inColour n colour false x) ∧ inColour n colour false v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every input and output of either equation lies in \\(\\{1,\\ldots,N\\}\\). The variables may take repeated values.",
+      "id": "positive-interval-and-repetitions",
+      "lean_fragment": "0 < x ∧ x ≤ n ∧ colour x = b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every red–blue coloring of \\(\\{1,\\ldots,N\\}\\) contains an all-red solution to \\(L_k\\) or an all-blue solution to \\(U_4\\).",
+      "id": "colored-forcing-property",
+      "lean_fragment": "∀ colour : ℕ → Bool,\n      (∃ (u : List ℕ) (v : ℕ), u.length = k ∧ u.sum = v ∧\n        (∀ x ∈ u, inColour n colour true x) ∧ inColour n colour true v) ∨\n      (∃ (u : List ℕ) (v : ℕ), u.length = 4 ∧\n        (u.map fun x : ℕ => (1 : ℚ) / x).sum = (1 : ℚ) / v ∧\n        (∀ x ∈ u, inColour n colour false x) ∧ inColour n colour false v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every integer \\(k\\ge 5\\),\n\\[\nf(L_k,U_4)=16k.\n\\]\nThus the stated alternatives must occur in every coloring at \\(N=16k\\)",
+      "id": "attainment",
+      "lean_fragment": "forces k (16 * k) ∧ ∀ n < 16 * k, ¬ forces k n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and for each positive \\(N<16k\\) some coloring avoids both.",
+      "id": "minimality",
+      "lean_fragment": "forces k (16 * k) ∧ ∀ n < 16 * k, ¬ forces k n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fbe8902f21eecbf7765f1b45ca715b319fef6fec",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target identifies the least red-additive or blue-reciprocal forcing endpoint as 16k for every k ≥ 5. It requires forcing at that endpoint and an avoiding coloring at every smaller positive endpoint.",
+      "credit": "Collier Gaiser and Mykyta Zavhorodko posed Open Problem 5.2 in arXiv:2612.02949v1. They give 80 at (5,4) in Table 1 and 16k eventually by Theorem 3.3. TrureTuring gives the uniform exact answer in GaiserZavhorodko.exactEndpointFour at d3d64fcabef9ec7557ee5adaadd879db909158e6.",
+      "motivation": "The paper asks whether the off-diagonal Rado number belongs to a prescribed set of multiples of kℓ for every k > ℓ ≥ 3. At reciprocal arity four, Table 1 gives one in-scope value and Theorem 3.3 gives the eventual formula. The frozen proposition asks for an exact value throughout k ≥ 5.",
+      "statement": "For an integer \\(k\\ge 5\\), let \\(L_k\\) and \\(U_4\\) be the equations\n\\[\n\\sum_{i=1}^{k} x_i = y,\n\\qquad\n\\sum_{j=1}^{4}\\frac{1}{u_j} = \\frac{1}{v},\n\\]\nrespectively. Let \\(f(L_k,U_4)\\) be the least positive integer \\(N\\) such that every red–blue coloring of \\(\\{1,\\ldots,N\\}\\) contains an all-red solution to \\(L_k\\) or an all-blue solution to \\(U_4\\).\n\nProve that for every integer \\(k\\ge 5\\),\n\\[\nf(L_k,U_4)=16k.\n\\]\nThus the stated alternatives must occur in every coloring at \\(N=16k\\), and for each positive \\(N<16k\\) some coloring avoids both.",
+      "title": "The off-diagonal Rado number for ℓ = 4 and k ≥ 5 (Gaiser–Zavhorodko, Open Problem 5.2)"
+    },
+    "zh": {
+      "contribution": "冻结命题断言每个 k ≥ 5 的最小强制端点为 16k。它要求该端点的每种染色都产生全红加法解或全蓝倒数解，并要求每个更小的正端点都有同时避开两类解的染色。",
+      "credit": "Collier Gaiser 与 Mykyta Zavhorodko 在 arXiv:2612.02949v1 提出开放问题 5.2。原作者在表 1 给出 (5,4) 处的 80，并在定理 3.3 得到充分大的 k 时的 16k。TrureTuring 的固定声明 GaiserZavhorodko.exactEndpointFour 证明了整个 k ≥ 5 的精确式。",
+      "motivation": "原文对每组 k > ℓ ≥ 3 询问拉多数是否为给定的整数倍。单位分数方程取四项时，表 1 给出 k = 5 的值，定理 3.3 给出充分大的 k 的值。本题要求统一确定整个 k ≥ 5 范围的端点。",
+      "statement": "设 \\(k\\ge 5\\) 为整数，记下列两个方程分别为 \\(L_k\\) 和 \\(U_4\\)。\n\\[\n\\sum_{i=1}^{k} x_i = y,\n\\qquad\n\\sum_{j=1}^{4}\\frac{1}{u_j} = \\frac{1}{v}.\n\\]\n若对 \\(\\{1,\\ldots,N\\}\\) 的每一种红蓝染色，都存在各项全为红色的 \\(L_k\\) 解或各项全为蓝色的 \\(U_4\\) 解，则将满足此性质的最小正整数 \\(N\\) 记为 \\(f(L_k,U_4)\\)。\n\n证明对每个整数 \\(k\\ge 5\\) 都有\n\\[\nf(L_k,U_4)=16k.\n\\]\n也就是说，\\(N=16k\\) 时每种染色都产生上述两类解中的至少一类，且对每个正整数 \\(N<16k\\)，都存在同时避开两类解的染色。",
+      "title": "ℓ = 4、k ≥ 5 时的非对角拉多数（Gaiser–Zavhorodko，开放问题 5.2）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-031915-F4D0-GaiserZavhorodkoRadoLkU4KGeFive",
+  "review_scope": {
+    "boundary_cases": "The target begins at k = 5, where Table 1 gives 80. The k = 4 table value 60 is outside the range. Failure of forcing at the extra Lean endpoint zero is immediate from the positive-output guard.",
+    "correspondence": {
+      "conclusion": "The proposition asserts forcing at 16k and failure at every smaller natural endpoint. This identifies 16k as the least positive integer satisfying the paper’s defining property.",
+      "correspondence": "Each ordered tuple of inputs is represented by a list of the indicated length. Exact natural and rational list sums give the same equations. The interval guards on every input and output support restriction and arbitrary extension of colorings.",
+      "definitions": "Section 1 uses the additive equation with k inputs and the reciprocal equation specialized to four inputs. Their variables lie in the positive interval, can repeat, and each solution is monochromatic in its designated color.",
+      "hypotheses": "The only arity hypothesis is 5 ≤ k, equivalent to k > 4 over the integers. The reciprocal arity remains four. Both colors are available at every interval value.",
+      "reviewer": "site-review-1nqdXgAx8wISfIo710dIRoAZsRxxKNq9J6lsPNgXqZA",
+      "scope": "With ℓ = 4 the allowed values are 4k, 8k, 12k and 16k. This entry selects 16k uniformly, with h = 1. The k = 5 table value and the eventual range in Theorem 3.3 are prior results of the paper authors.",
+      "source_statement": "Open Problem 5.2 asks whether, for every integer pair k > ℓ ≥ 3, there exists h ∈ [1,ℓ] with f(L_k,U_ℓ) = kℓ(ℓ − h + 1). This target is the exact ℓ = 4 branch with the choice h = 1 for all k ≥ 5."
+    },
+    "dependencies": "The target depends on Mathlib for natural arithmetic, lists and rational arithmetic. The proof candidate cites the public theorem exactEndpointFour and its exposed HasRed and InColour definitions at the fixed TrureTuring revision.",
+    "domains": "The arities and endpoints are natural numbers, and solution values are positive integers at most the endpoint. The reciprocal terms are evaluated in ℚ, and Boolean values encode the two colors.",
+    "nonvacuity": "There are permitted k and there are Boolean colorings at every endpoint. The upper conjunct provides a positive forcing endpoint at each k, and the lower conjunct identifies its minimality.",
+    "preparer": "site-publication-fbe8902f21eecbf7765f1b45ca715b319fef6fec",
+    "reviewer": "site-review-1nqdXgAx8wISfIo710dIRoAZsRxxKNq9J6lsPNgXqZA",
+    "source_sha256": "b7a574b0900f63839a2dc40c86a28863ef04d77a0d8ebd528572bbbacf7bcc0c",
+    "target_digest": "27adeab9344dedb95ddbf4f36445fbb11e31cc0336590e9d783b3631b1228bf5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Collier Gaiser",
+      "Mykyta Zavhorodko"
+    ],
+    "locator": "arXiv:2612.02949v1, §5, Open Problem 5.2, printed p. 16. This entry fixes reciprocal arity four and asks for the exact value for every k ≥ 5.",
+    "path": "README.md",
+    "prior_credit": "Gaiser and Zavhorodko give \\(f(L_5,U_4)=80\\) by routine verification in Table 1 and prove \\(f(L_k,U_4)=16k\\) for all sufficiently large \\(k\\) in Theorem 3.3. The TrureTuring team proves the exact endpoint for every \\(k\\ge 5\\) in GaiserZavhorodko.exactEndpointFour at commit d3d64fcabef9ec7557ee5adaadd879db909158e6.",
+    "revision": "fbe8902f21eecbf7765f1b45ca715b319fef6fec",
+    "sha256": "b7a574b0900f63839a2dc40c86a28863ef04d77a0d8ebd528572bbbacf7bcc0c"
+  },
+  "source_digest": "b7a574b0900f63839a2dc40c86a28863ef04d77a0d8ebd528572bbbacf7bcc0c",
+  "sources": {
+    "README.md": {
+      "sha256": "b7a574b0900f63839a2dc40c86a28863ef04d77a0d8ebd528572bbbacf7bcc0c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The least forcing endpoint for k additive inputs and four reciprocal inputs. -/\ndef wishpool_target_prop : Prop :=\n  let inColour (n : ℕ) (colour : ℕ → Bool) (b : Bool) (x : ℕ) : Prop :=\n    0 < x ∧ x ≤ n ∧ colour x = b\n  let forces (k n : ℕ) : Prop :=\n    ∀ colour : ℕ → Bool,\n      (∃ (u : List ℕ) (v : ℕ), u.length = k ∧ u.sum = v ∧\n        (∀ x ∈ u, inColour n colour true x) ∧ inColour n colour true v) ∨\n      (∃ (u : List ℕ) (v : ℕ), u.length = 4 ∧\n        (u.map fun x : ℕ => (1 : ℚ) / x).sum = (1 : ℚ) / v ∧\n        (∀ x ∈ u, inColour n colour false x) ∧ inColour n colour false v)\n  ∀ k : ℕ, 5 ≤ k →\n    forces k (16 * k) ∧ ∀ n < 16 * k, ¬ forces k n\n",
+    "state": "preparing",
+    "target_digest": "27adeab9344dedb95ddbf4f36445fbb11e31cc0336590e9d783b3631b1228bf5"
+  },
+  "target_id": "proposition"
+}
