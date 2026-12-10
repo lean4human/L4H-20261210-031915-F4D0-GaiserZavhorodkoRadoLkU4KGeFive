@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-031915-F4D0-GaiserZavhorodkoRadoLkU4KGeFive",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For an integer \\(k\\ge 5\\), let \\(L_k\\) and \\(U_4\\) be the equations\n\\[\n\\sum_{i=1}^{k} x_i = y,\n\\qquad\n\\sum_{j=1}^{4}\\frac{1}{u_j} = \\frac{1}{v},\n\\]\nrespectively. Let \\(f(L_k,U_4)\\) be the least positive integer \\(N\\) such that every red–blue coloring of \\(\\{1,\\ldots,N\\}\\) contains an all-red solution to \\(L_k\\) or an all-blue solution to \\(U_4\\).\n\nProve that for every integer \\(k\\ge 5\\),\n\\[\nf(L_k,U_4)=16k.\n\\]\nThus the stated alternatives must occur in every coloring at \\(N=16k\\), and for each positive \\(N<16k\\) some coloring avoids both.",
+          "title": "The off-diagonal Rado number for ℓ = 4 and k ≥ 5 (Gaiser–Zavhorodko, Open Problem 5.2)",
+          "value": "Open Problem 5.2 allows \\(4k,8k,12k,16k\\) at \\(\\ell=4\\). This result determines the least forcing endpoint throughout \\(k\\ge 5\\) and shows that the largest allowed value \\(16k\\) is attained uniformly, with \\(h=1\\)."
+        },
+        "zh": {
+          "statement": "设 \\(k\\ge 5\\) 为整数，记下列两个方程分别为 \\(L_k\\) 和 \\(U_4\\)。\n\\[\n\\sum_{i=1}^{k} x_i = y,\n\\qquad\n\\sum_{j=1}^{4}\\frac{1}{u_j} = \\frac{1}{v}.\n\\]\n若对 \\(\\{1,\\ldots,N\\}\\) 的每一种红蓝染色，都存在各项全为红色的 \\(L_k\\) 解或各项全为蓝色的 \\(U_4\\) 解，则将满足此性质的最小正整数 \\(N\\) 记为 \\(f(L_k,U_4)\\)。\n\n证明对每个整数 \\(k\\ge 5\\) 都有\n\\[\nf(L_k,U_4)=16k.\n\\]\n也就是说，\\(N=16k\\) 时每种染色都产生上述两类解中的至少一类，且对每个正整数 \\(N<16k\\)，都存在同时避开两类解的染色。",
+          "title": "ℓ = 4、k ≥ 5 时的非对角拉多数（Gaiser–Zavhorodko，开放问题 5.2）",
+          "value": "开放问题 5.2 在 \\(\\ell=4\\) 时允许 \\(4k,8k,12k,16k\\) 四个值。本题确定了每个 \\(k\\ge 5\\) 的最小强制端点，统一达到允许的最大值 \\(16k\\)，对应 \\(h=1\\)。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Collier Gaiser",
+          "Mykyta Zavhorodko"
+        ],
+        "locator": "arXiv:2612.02949v1, §5, Open Problem 5.2, printed p. 16. This entry fixes reciprocal arity four and asks for the exact value for every k ≥ 5.",
+        "path": "README.md",
+        "prior_credit": "Gaiser and Zavhorodko give \\(f(L_5,U_4)=80\\) by routine verification in Table 1 and prove \\(f(L_k,U_4)=16k\\) for all sufficiently large \\(k\\) in Theorem 3.3. The TrureTuring team proves the exact endpoint for every \\(k\\ge 5\\) in GaiserZavhorodko.exactEndpointFour at commit d3d64fcabef9ec7557ee5adaadd879db909158e6.",
+        "revision": "fbe8902f21eecbf7765f1b45ca715b319fef6fec",
+        "sha256": "b7a574b0900f63839a2dc40c86a28863ef04d77a0d8ebd528572bbbacf7bcc0c"
+      },
+      "state": "preparing",
+      "target_digest": "27adeab9344dedb95ddbf4f36445fbb11e31cc0336590e9d783b3631b1228bf5"
+    }
+  }
 }
